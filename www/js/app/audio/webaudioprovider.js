@@ -78,6 +78,12 @@ define(function() {
 					sound.buffer = buffer;
 					soundLoaded(sound, callback);
 				}
+			}, function() {
+				// A sound that cannot be decoded is skipped, so the game does not wait for it forever.
+				if(!sound.deferred) {
+					sound.deferred = true;
+					callback(sound.file, true);
+				}
 			});
 		};
 		request.send();

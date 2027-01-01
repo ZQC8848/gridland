@@ -144,7 +144,9 @@ define(['app/eventmanager', 'app/audio/webaudioprovider', 'app/audio/htmlaudiopr
 	
 	function chooseFormat() {
 		var a = new Audio();
-		if (!!(a.canPlayType && a.canPlayType('audio/ogg;').replace(/no/, ''))) {
+		// Safari says it plays Ogg but cannot decode these files.
+		var apple = /^Apple/.test(navigator.vendor || '');
+		if (!apple && !!(a.canPlayType && a.canPlayType('audio/ogg;').replace(/no/, ''))) {
 			return "ogg";
 		}
 		if (!!(a.canPlayType && a.canPlayType('audio/mpeg;').replace(/no/, ''))) {
